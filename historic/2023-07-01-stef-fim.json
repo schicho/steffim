@@ -1,5 +1,33 @@
 {"timestamp": "1688177127.100556", "data": [
   {
+    "chair_name": "Reine Mathematik",
+    "stef_list": []
+  },
+  {
+    "chair_name": "Mathematical Data Science",
+    "stef_list": []
+  },
+  {
+    "chair_name": "Mathematical Logic",
+    "stef_list": []
+  },
+  {
+    "chair_name": "Computational Rhetoric and NLP",
+    "stef_list": []
+  },
+  {
+    "chair_name": "Mathematische Optimierung",
+    "stef_list": []
+  },
+  {
+    "chair_name": "Theoretische Informatik",
+    "stef_list": []
+  },
+  {
+    "chair_name": "Diskrete Mathematik",
+    "stef_list": []
+  },
+  {
     "chair_name": "Rechnernetze und Rechnerkommunikation",
     "stef_list": []
   },
@@ -8,46 +36,19 @@
     "stef_list": []
   },
   {
-    "chair_name": "Mathematische Optimierung",
-    "stef_list": []
-  },
-  {
-    "chair_name": "Mathematical Logic",
-    "stef_list": []
-  },
-  {
-    "chair_name": "Diskrete Mathematik",
-    "stef_list": []
-  },
-  {
-    "chair_name": "Mathematical Data Science",
-    "stef_list": []
-  },
-  {
-    "chair_name": "Theoretische Informatik",
-    "stef_list": []
-  },
-  {
-    "chair_name": "Computational Rhetoric and NLP",
-    "stef_list": []
-  },
-  {
-    "chair_name": "Reine Mathematik",
-    "stef_list": []
-  },
-  {
-    "chair_name": "Angewandtes Maschinelles Lernen",
-    "stef_list": []
-  },
-  {
-    "chair_name": "Software Engineering I",
-    "stef_list": []
-  },
-  {
-    "chair_name": "Data Science",
+    "chair_name": "Didaktik der Mathematik",
     "stef_list": [
-      "Pauli, Stephanie"
+      "Winkler, Stefanie, Dr.",
+      "Seidl, Stefanie"
     ]
+  },
+  {
+    "chair_name": "Kognitive Sensorsysteme",
+    "stef_list": []
+  },
+  {
+    "chair_name": "Data and Knowledge Engineering",
+    "stef_list": []
   },
   {
     "chair_name": "Skalierbare Datenbanksysteme",
@@ -57,15 +58,53 @@
     ]
   },
   {
+    "chair_name": "Data Science",
+    "stef_list": [
+      "Pauli, Stephanie"
+    ]
+  },
+  {
+    "chair_name": "AI Engineering",
+    "stef_list": [
+      "Herbold, Steffen, Prof. Dr."
+    ]
+  },
+  {
+    "chair_name": "Eingebettete Systeme",
+    "stef_list": []
+  },
+  {
+    "chair_name": "Digitale Bildverarbeitung",
+    "stef_list": []
+  },
+  {
+    "chair_name": "Angewandtes Maschinelles Lernen",
+    "stef_list": []
+  },
+  {
+    "chair_name": "Kryptographie",
+    "stef_list": []
+  },
+  {
+    "chair_name": "Technische Informatik",
+    "stef_list": [
+      "Katzenbeisser, Stefan, Prof. Dr.",
+      "Pauli, Stephanie"
+    ]
+  },
+  {
     "chair_name": "Software Engineering II",
+    "stef_list": [
+      "Lukasczyk, Stephan",
+      "Gram\u00fcller, Stephan"
+    ]
+  },
+  {
+    "chair_name": "Software Engineering I",
     "stef_list": []
   },
   {
-    "chair_name": "Algorithmen f\u00fcr Intelligente Systeme",
-    "stef_list": []
-  },
-  {
-    "chair_name": "Kognitive Sensorsysteme",
+    "chair_name": "Dynamische Systeme",
     "stef_list": []
   },
   {
@@ -79,29 +118,7 @@
     ]
   },
   {
-    "chair_name": "Digitale Bildverarbeitung",
-    "stef_list": []
-  },
-  {
-    "chair_name": "Kryptographie",
-    "stef_list": []
-  },
-  {
-    "chair_name": "AI Engineering",
-    "stef_list": [
-      "Herbold, Steffen, Prof. Dr."
-    ]
-  },
-  {
-    "chair_name": "Eingebettete Systeme",
-    "stef_list": []
-  },
-  {
-    "chair_name": "Data and Knowledge Engineering",
-    "stef_list": []
-  },
-  {
-    "chair_name": "Dynamische Systeme",
+    "chair_name": "Algorithmen f\u00fcr Intelligente Systeme",
     "stef_list": []
   },
   {
@@ -111,17 +128,6 @@
   {
     "chair_name": "Didaktik der Informatik",
     "stef_list": []
-  },
-  {
-    "chair_name": "Didaktik der Mathematik",
-    "stef_list": []
-  },
-  {
-    "chair_name": "Technische Informatik",
-    "stef_list": [
-      "Katzenbeisser, Stefan, Prof. Dr.",
-      "Pauli, Stephanie"
-    ]
   },
   {
     "chair_name": "Symbolic Computation",
