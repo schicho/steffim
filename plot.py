@@ -5,18 +5,26 @@ from datetime import datetime
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator, MultipleLocator
 
+BACKGROUND_COLOR = "#ffffff00"
+UNI_PASSAU_COLOR = "#ff8800"
+LIGHT_GRAY = "#404040"
+
 STEFFIM_PLOT_STYLE = [
     "fivethirtyeight",
     {
         "font.family": "monospace",
         "font.size": 10,
-        "axes.prop_cycle": plt.cycler("color", ["#ff8800"]),
+        "axes.prop_cycle": plt.cycler("color", [UNI_PASSAU_COLOR]),
+        "axes.grid": False,
+        "axes.spines.top": False,
+        "axes.spines.right": False,
         "svg.fonttype": "none",
         "pdf.use14corefonts": True,
-        "figure.facecolor": "#ffffff",
-        "axes.facecolor": "#ffffff",
-        "axes.edgecolor": "#ffffff",
-        "savefig.facecolor": "#ffffff",
+        "figure.facecolor": BACKGROUND_COLOR,
+        "axes.facecolor": BACKGROUND_COLOR,
+        "axes.edgecolor": LIGHT_GRAY,
+        "axes.linewidth": 1.0,
+        "savefig.facecolor": BACKGROUND_COLOR,
     },
 ]
 
