@@ -3,8 +3,7 @@ import os
 from datetime import datetime
 
 import matplotlib.pyplot as plt
-from matplotlib.ticker import MultipleLocator
-
+from matplotlib.ticker import MaxNLocator, MultipleLocator
 
 STEFFIM_PLOT_STYLE = [
     "fivethirtyeight",
@@ -37,8 +36,7 @@ def _plot_by_chair():
     ax.set_title("#Stef by Chair")
 
     # force integer y-axis
-    ax.yaxis.get_major_locator().set_params(integer=True)
-    ax.xaxis.get_major_locator().set_params(integer=True)
+    ax.yaxis.set_major_locator(MaxNLocator(integer=True))
 
     # get latest historic file
     historic_files = [f for f in os.listdir("historic") if f.endswith(".json")]
@@ -82,10 +80,10 @@ def _plot_over_time():
     ax.set_title("#Stef Over Time")
 
     # limit x ticks, may need to be increased as time goes on and the crawler still works
-    ax.xaxis.set_major_locator(MultipleLocator(6,10))
+    ax.xaxis.set_major_locator(MultipleLocator(6, 10))
 
     # force integer axis
-    ax.yaxis.get_major_locator().set_params(integer=True)
+    ax.yaxis.set_major_locator(MaxNLocator(integer=True))
 
     # get list of historic files
     historic_files = [f for f in os.listdir("historic") if f.endswith(".json")]

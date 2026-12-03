@@ -1,5 +1,5 @@
-import asyncio
 import argparse
+import asyncio
 import logging
 from datetime import datetime
 
@@ -13,6 +13,7 @@ async def aggregate_chair_data():
     calendar_iso_date = datetime.now().strftime("%Y-%m-%d")
     with open(f"historic/{calendar_iso_date}-stef-fim.json", "w") as f:
         f.write(aggregate.chair_data_to_json(chair_data))
+
 
 def plot_chair_data():
     plot.plot_by_chair()
@@ -30,10 +31,7 @@ if __name__ == "__main__":
     )
     args = parser.parse_args()
 
-    try:
-        if args.mode == "aggregate":
-            asyncio.run(aggregate_chair_data())
-        elif args.mode == "plot":
-            plot_chair_data()
-    except Exception as e:
-        raise e
+    if args.mode == "aggregate":
+        asyncio.run(aggregate_chair_data())
+    elif args.mode == "plot":
+        plot_chair_data()

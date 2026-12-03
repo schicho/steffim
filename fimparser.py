@@ -5,6 +5,10 @@ from bs4 import BeautifulSoup
 FIM_URL_PREFIX = "https://www.fim.uni-passau.de"
 
 
+class ParsingError(Exception):
+    pass
+
+
 def _convert_to_full_url(path_or_url):
     if not path_or_url.startswith("http"):
         return FIM_URL_PREFIX + path_or_url
@@ -43,7 +47,7 @@ It finds the links to the chairs and their names as tuples.
 
 
 def parse_chair_overview(chair_page):
-    logging.debug("parsing chair overview page")
+    logging.getLogger(__name__).debug("parsing chair overview page")
     soup = BeautifulSoup(chair_page, "html.parser")
 
     # tuples of (name, link)
@@ -55,7 +59,7 @@ def parse_chair_overview(chair_page):
 
     table = soup.find("table")
     if table is None:
-        raise Exception("no table of chairs found in the overview page")
+        raise ParsingError("no table of chairs found in the overview page")
 
     trTags = table.find_all("tr")
     for trTag in trTags:
@@ -66,7 +70,7 @@ def parse_chair_overview(chair_page):
 
             if aLink is None:
                 # the chair has no dedicated page, so we skip it
-                logging.warning(
+                logging.getLogger(__name__).warning(
                     f"failed to find link: chair {tdTags[1].text} is listed, but has no dedicated page"
                 )
                 continue
@@ -107,7 +111,7 @@ class ChairParser:
                 break
 
         if link_to_team is None:
-            raise Exception(f"{self.chair_name}: no link to team page found")
+            raise ParsingError(f"{self.chair_name}: no link to team page found")
 
         return _convert_to_full_team_url(link_to_team, chair_link)
 
@@ -143,7 +147,7 @@ class ChairParser:
             mailtos = soup.select("a[href^=mailto]")
 
             for mailto in mailtos:
-                name = mailto["href"].split(":")[1]
+                name = str(mailto["href"]).split(":")[1]
                 # skip email addresses that are not names
                 if name.startswith("?"):
                     continue
@@ -151,6 +155,6 @@ class ChairParser:
 
                 member_names.add(name)
         except Exception as e:
-            raise Exception(f"failed to extract mailtos: {e}")
+            raise ParsingError(f"failed to extract mailtos: {e}")
 
         return list(member_names)

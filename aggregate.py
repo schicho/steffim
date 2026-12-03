@@ -5,9 +5,13 @@ from datetime import datetime
 
 import aiohttp
 
-from fimparser import parse_chair_overview, ChairParser
+from fimparser import ChairParser, parse_chair_overview
 
 CHAIR_OVERVIEW_URL = "https://www.fim.uni-passau.de/forschung-und-professuren/lehrstuehle-professuren-und-fachgebiete"
+
+
+class ChairDataError(Exception):
+    pass
 
 
 class UniversityChair:
@@ -39,12 +43,12 @@ class UniversityChair:
 
 
 async def get_chair_data():
-    logging.debug("getting chair overview page")
+    logging.getLogger(__name__).debug("getting chair overview page")
 
     async with aiohttp.ClientSession() as session:
         resp = await session.get(CHAIR_OVERVIEW_URL)
         if resp.status != 200:
-            raise Exception(
+            raise ChairDataError(
                 f"request to overview page was not successful: {resp.status}"
             )
 
@@ -60,18 +64,18 @@ async def get_chair_data():
             try:
                 chair = await future
                 chair_data.append(chair)
-            except Exception as e:
-                logging.error(f"{e}. Failed to get data for chair")
+            except (ChairDataError, aiohttp.ClientError) as e:
+                logging.getLogger(__name__).error(f"{e}. Failed to get data for chair")
 
     return chair_data
 
 
 async def get_individual_chair(session, chair_link_tuple):
-    logging.debug(f"getting chair: {chair_link_tuple[0]}")
+    logging.getLogger(__name__).debug(f"getting chair: {chair_link_tuple[0]}")
 
     resp = await session.get(chair_link_tuple[1])
     if resp.status != 200:
-        raise Exception(
+        raise ChairDataError(
             f"{chair_link_tuple[0]}: request to chair was not successful. response code: {resp.status}. link: {chair_link_tuple[1]}"
         )
 
@@ -83,19 +87,21 @@ async def get_individual_chair(session, chair_link_tuple):
 
     resp = await session.get(chair_team_link)
     if resp.status != 200:
-        raise Exception(
+        raise ChairDataError(
             f"{chair_link_tuple[0]} request to team page was not successful. response code: {resp.status}. link: {chair_team_link}"
         )
 
     # add context of chair to exception
     try:
         chair_team = chair_parser.parse_team_page(await resp.text())
-    except Exception as e:
-        raise Exception(f"{chair_link_tuple[0]}: {e}")
+    except (ValueError, TypeError, KeyError, IndexError) as e:
+        raise ChairDataError(f"{chair_link_tuple[0]}: {e}") from e
 
     chair = UniversityChair(chair_link_tuple[0])
     for member in chair_team:
         chair.add_team_member(member)
+
+    logging.getLogger(__name__).debug(f"created chair: {chair.name}")
 
     return chair
 
